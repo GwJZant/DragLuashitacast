@@ -121,7 +121,7 @@ local sets = {
         Ammo = {'Tiphia Sting'},
         Head = {'Nashira Turban'}, -- 2%
         Neck = {'Temp. Torque'},
-        Ear1 = {'Novia Earring'},
+        Ear1 = {'Ethereal Earring'},
         Ear2 = {'Beastly Earring'},
         Body = {'Nashira Manteel'}, -- 3%
         Hands = {'Nashira Gages'}, -- 1%
@@ -280,7 +280,7 @@ local sets = {
 
     IdleTown_Priority = {
         Head = {'Nashira Turban'},
-        Ear1 = {'Novia Earring'},
+        Ear1 = {'Ethereal Earring'},
         Body = {'Yinyang Robe'},
         Hands = {'Zenith Mitts'},
         Ring1 = {'Evoker\'s Ring'},
@@ -297,6 +297,15 @@ local sets = {
         Feet = 'Rostrum Pumps',
     },
 
+    StyleLockHot = {
+        Main = 'Mercurial Pole',
+        Head = 'Nashira Turban',
+        Body = 'Galka Gilet +1',
+        --Hands = 'Nashira Gages',
+        Legs = 'Nashira Seraweels',
+        Feet = 'Nashira Crackows',
+    },
+
     StyleLock2 = {
         Head = 'Summoner\'s Horn',
         Body = 'Goblin Suit',
@@ -309,8 +318,9 @@ local sets = {
 
     StyleLock3 = {
         Main = 'Mercurial Pole',
-        Head = 'Nashira Turban',
-        Body = 'Nashira Manteel',
+        --Head = 'Nashira Turban',
+        --Body = 'Nashira Manteel',
+        Body = 'Eerie Cloak',
         Hands = 'Zenith Mitts',
         Legs = 'Zenith Slacks',
         Feet = 'Evoker\'s Boots',
@@ -1031,7 +1041,7 @@ profile.LateInitialize = function()
 
     if timestamp >= Settings.LateInitialized.TimeToUse then
         -- Setting a Style Lock prevents the character from blinking
-        gFunc.LockStyle(sets.StyleLock3);
+        gFunc.LockStyle(sets.StyleLockHot);
 
         if player.SubJob == 'THF' then
             AshitaCore:GetChatManager():QueueCommand(1, '/macro book 20');
@@ -1054,6 +1064,7 @@ profile.HandleDefault = function()
     local petAction = gData.GetPetAction();
     local player = gData.GetPlayer();
     local myLevel = AshitaCore:GetMemoryManager():GetPlayer():GetMainJobLevel();
+    local af = gData.GetBuffCount('Astral Flow');
 
     -- Determining current level for Priority EquipSet purposes
     if (myLevel ~= Settings.CurrentLevel) then

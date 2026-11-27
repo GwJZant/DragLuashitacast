@@ -316,6 +316,10 @@ local sets = {
     RuckesRung_Priority = {
         Main = {'Rucke\'s Rung'},
     },
+
+    Regen_Priority = {
+        Body = {'Cleric\'s Bliaut'},
+    },
     
     Fire_Priority = {
         Main = {'Vulcan\'s Staff'},
@@ -398,11 +402,11 @@ local sets = {
     },
 
     StyleLockGeneric2 = {
-        Main = 'Apollo\'s Staff',
-        Head = 'Nashira Turban',
-        Body = 'Black Cotehardie',
+        Main = 'Rucke\'s Rung',
+        Head = 'Reraise Hairpin',
+        Body = 'Wonder Maillot +1',
         Hands = 'Merman\'s Bangles',
-        Legs = 'Baron\'s Slops',
+        Legs = 'Nashira Seraweels',
         Feet = 'Nashira Crackows',
     },
 
@@ -676,7 +680,7 @@ profile.LateInitialize = function()
         if player.SubJob == 'NIN' then
             gFunc.LockStyle(sets.StyleLockNIN);
         else
-            gFunc.LockStyle(sets.StyleLockNIN);
+            gFunc.LockStyle(sets.StyleLockGeneric2);
         end
         
         AshitaCore:GetChatManager():QueueCommand(1, '/macro book 6');

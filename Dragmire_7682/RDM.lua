@@ -35,11 +35,11 @@ local sets = {
         Head = {{Name = 'Duelist\'s Chapeau', Priority = 100}, 'Egg Helm'},
         Neck = {{Name = 'Uggalepih Pendant', Priority = 100}, {Name = 'Peacock Amulet', Priority = 0}},
         Ear1 = {{Name = 'Loquac. Earring', Priority = 100}},
-        Ear2 = {{Name = 'Novia Earring', Priority = 0}, {Name = 'Phantom Earring', Priority = 100}, },
+        Ear2 = {{Name = 'Merman\'s Earring', Priority = 0}, {Name = 'Phantom Earring', Priority = 100}, },
         Body = {{Name = 'Wlk. Tabard +1', Priority = 100}, {Name = 'Elder\'s Surcoat', Priority = 100}},
         Hands = {{Name = 'Zenith Mitts', Priority = 100}, {Name = 'Elder\'s Bracers', Priority = 100}},
         Ring1 = {{Name = 'Ether Ring', Priority = 100}, {Name = 'Astral Ring', Priority = 100}},
-        Ring2 = {{Name = 'Jelly Ring', Priority = 0}},
+        Ring2 = {{Name = 'Merman\'s Ring', Priority = 0}},
         Back = {{Name = 'Altruistic Cape', Priority = 100}, 'Trimmer\'s Mantle'},
         Waist = {{Name = 'Hierarch Belt', Priority = 100}, {Name = 'Ryl. Kgt. Belt', Priority = 0}},
         Legs = {{Name = 'Crimson Cuisses', Priority = 0}, {Name = 'Elder\'s Braguette', Priority = 100}},
@@ -194,7 +194,7 @@ local sets = {
         Body = 'Nashira Manteel',
         Hands = 'Nashira Gages',
         Legs = 'Nashira Seraweels',
-        Feet = 'Hydra Spats',
+        Feet = 'Nashira Crackows',
     },
 
     StyleLockCool = {
@@ -1072,6 +1072,7 @@ profile.HandlePrecast = function()
         gFunc.EquipSet(sets.Default);
     end
 end
+local thresholdSpells = T{'Regen', 'Dia', 'Dia II', 'Protect IV', 'Shell IV'};
 
 profile.HandleMidcast = function()
     local spell = gData.GetAction();
@@ -1121,86 +1122,91 @@ profile.HandleMidcast = function()
         end
     end
 
-    if spell.Name == 'Invisible' then
-        gFunc.EquipSet(sets.Invisible);
-    elseif spell.Name == 'Sneak' then
-        gFunc.EquipSet(sets.Sneak);
-    elseif spell.Name == 'Stoneskin' then
-        gFunc.EquipSet(sets.Stoneskin);
-    elseif string.contains(spell.Name, 'Spikes') then
-        gFunc.EquipSet(sets.INTEnhancing);
-    elseif spell.Skill == 'Ninjutsu' then
-        gFunc.EquipSet(sets.SpellHasteUtsu);
-    elseif spell.Skill == 'Enfeebling Magic' and not string.contains(spell.Name, 'Dia' )then -- Dia and Dia II need zero gearswap
-        if spell.Type == 'White Magic' then
-            gFunc.EquipSet(sets.MNDEnfeeb);
+    if (player.MP > 800 and thresholdSpells:contains(spell.Name)) then
 
-            equipObiIfApplicable(spell.Element);
-        elseif spell.Type == 'Black Magic' then
-            gFunc.EquipSet(sets.INTEnfeebSkill);
+    else
+        if spell.Name == 'Invisible' then
+            gFunc.EquipSet(sets.Invisible);
+        elseif spell.Name == 'Sneak' then
+            gFunc.EquipSet(sets.Sneak);
+        elseif spell.Name == 'Stoneskin' then
+            gFunc.EquipSet(sets.Stoneskin);
+        elseif string.contains(spell.Name, 'Spikes') then
+            gFunc.EquipSet(sets.INTEnhancing);
+        elseif spell.Skill == 'Ninjutsu' then
+            gFunc.EquipSet(sets.SpellHasteUtsu);
+        elseif spell.Skill == 'Enfeebling Magic' and not string.contains(spell.Name, 'Dia' )then -- Dia and Dia II need zero gearswap
+            if spell.Type == 'White Magic' then
+                gFunc.EquipSet(sets.MNDEnfeeb);
 
-            equipObiIfApplicable(spell.Element);
-        end
-    elseif spell.Skill == 'Enhancing Magic' then
-        if (spell.Name == 'Refresh' or spell.Name == 'Haste') then
+                equipObiIfApplicable(spell.Element);
+            elseif spell.Type == 'Black Magic' then
+                gFunc.EquipSet(sets.INTEnfeebSkill);
 
-            local mpPercent = player.MP / (player.MaxMP + Settings.ConvertMPRefresh);
-            gFunc.Message(mpPercent);
-            if mpPercent < .5 then
-                gFunc.EquipSet(sets.SpellHaste);
+                equipObiIfApplicable(spell.Element);
+            end
+        elseif spell.Skill == 'Enhancing Magic' then
+            if (spell.Name == 'Refresh' or spell.Name == 'Haste') then
+
+                local mpPercent = player.MP / (player.MaxMP + Settings.ConvertMPRefresh);
+                gFunc.Message(mpPercent);
+                if mpPercent < .5 then
+                    gFunc.EquipSet(sets.SpellHaste);
+                end
+
+                if spell.Name == 'Refresh' and player.MP >= 62 then
+                    gFunc.EquipSet(sets.DilationRingRefreshHaste);
+                elseif spell.Name == 'Haste' and player.MP >= 50 then
+                    gFunc.EquipSet(sets.DilationRingRefreshHaste);
+                end
+            elseif string.contains(spell.Name, 'Bar') or spell.Name == 'Phalanx' then -- Barspells need raw Enhancing Skill
+                gFunc.EquipSet(sets.EnhancingSkill); -- +98 Resist
+            elseif string.contains(spell.Name, 'En') then
+                equipObiIfApplicable(spell.Element);
+            end
+        elseif spell.Skill == 'Healing Magic' then
+            if target.Name == player.Name and spell.Name == 'Cure IV' or spell.Name == 'Cure III' then
+                gFunc.Message('hi2');
+                gFunc.EquipSet(sets.CureCheatUp);
+            else
+                local mpPercent = player.MP / (player.MaxMP + Settings.ConvertMPRefresh);
+            
+                if spell.Name ~= 'Reraise' and spell.Name ~= 'Raise' and player.MPP < 80 then
+                    gFunc.EquipSet(sets.MNDHealing);
+                elseif spell.Name == 'Raise' and mpPercent < .66 then
+                    gFunc.EquipSet(sets.SpellHaste);
+                end
+            end
+        elseif spell.Skill == 'Elemental Magic' then
+            if spell.Name == 'Drown' or spell.Name == 'Frost' or spell.Name == 'Choke' or spell.Name == 'Rasp' or spell.Name == 'Shock' or spell.Name == 'Burn' then
+                gFunc.EquipSet(sets.INTElementalAcc);
+            else
+                gFunc.EquipSet(sets.INTElementalAcc);
             end
 
-            if spell.Name == 'Refresh' and player.MP >= 62 then
-                gFunc.EquipSet(sets.DilationRingRefreshHaste);
-            elseif spell.Name == 'Haste' and player.MP >= 50 then
-                gFunc.EquipSet(sets.DilationRingRefreshHaste);
+            -- If I ever put on Convert gear, I need to account for it!!!
+            if spell.MpAftercast <= (.50 * (player.MaxMP - Settings.ConvertMPNuke + 20)) and (spell.Name ~= 'Burn' and spell.Name ~= 'Choke' and spell.Name ~= 'Shock' and spell.Name ~= 'Drown' and spell.Name ~= 'Frost' and spell.Name ~= 'Rasp') then
+                gFunc.Message('UglyPP Pendant going on.');
+                gFunc.EquipSet(sets.UglyPP);
             end
-        elseif string.contains(spell.Name, 'Bar') or spell.Name == 'Phalanx' then -- Barspells need raw Enhancing Skill
-            gFunc.EquipSet(sets.EnhancingSkill); -- +98 Resist
-        elseif string.contains(spell.Name, 'En') then
+
+            equipObiIfApplicable(spell.Element);
+        elseif spell.Skill == 'Dark Magic' and spell.Name ~= 'Bio' then -- Bio needs zero gearswap
+
+            if spell.Name == 'Drain' or spell.Name == 'Aspir' then
+                gFunc.EquipSet(sets.INTDarkAcc);
+                gFunc.EquipSet(sets.OverlordsRingDrainAspir);
+            elseif spell.Name == 'Bio II' then -- Bio needs raw Dark Skill
+                gFunc.EquipSet(sets.DarkSkill);
+            else
+                gFunc.EquipSet(sets.INTDarkAcc);
+            end
+
             equipObiIfApplicable(spell.Element);
         end
-    elseif spell.Skill == 'Healing Magic' then
-        if target.Name == player.Name and spell.Name == 'Cure IV' or spell.Name == 'Cure III' then
-            gFunc.Message('hi2');
-            gFunc.EquipSet(sets.CureCheatUp);
-        else
-            local mpPercent = player.MP / (player.MaxMP + Settings.ConvertMPRefresh);
-        
-            if spell.Name ~= 'Reraise' and spell.Name ~= 'Raise' and player.MPP < 80 then
-                gFunc.EquipSet(sets.MNDHealing);
-            elseif spell.Name == 'Raise' and mpPercent < .66 then
-                gFunc.EquipSet(sets.SpellHaste);
-            end
-        end
-    elseif spell.Skill == 'Elemental Magic' then
-        if spell.Name == 'Drown' or spell.Name == 'Frost' or spell.Name == 'Choke' or spell.Name == 'Rasp' or spell.Name == 'Shock' or spell.Name == 'Burn' then
-            gFunc.EquipSet(sets.INTElementalAcc);
-        else
-            gFunc.EquipSet(sets.INTElementalAcc);
-        end
 
-        -- If I ever put on Convert gear, I need to account for it!!!
-        if spell.MpAftercast <= (.50 * (player.MaxMP - Settings.ConvertMPNuke + 20)) and (spell.Name ~= 'Burn' and spell.Name ~= 'Choke' and spell.Name ~= 'Shock' and spell.Name ~= 'Drown' and spell.Name ~= 'Frost' and spell.Name ~= 'Rasp') then
-            gFunc.Message('UglyPP Pendant going on.');
-            gFunc.EquipSet(sets.UglyPP);
-        end
-
-        equipObiIfApplicable(spell.Element);
-    elseif spell.Skill == 'Dark Magic' and spell.Name ~= 'Bio' then -- Bio needs zero gearswap
-
-        if spell.Name == 'Drain' or spell.Name == 'Aspir' then
-            gFunc.EquipSet(sets.INTDarkAcc);
-            gFunc.EquipSet(sets.OverlordsRingDrainAspir);
-        elseif spell.Name == 'Bio II' then -- Bio needs raw Dark Skill
-            gFunc.EquipSet(sets.DarkSkill);
-        else
-            gFunc.EquipSet(sets.INTDarkAcc);
-        end
-
-        equipObiIfApplicable(spell.Element);
     end
-
+    
     if Settings.ConvertToggle then
         gFunc.EquipSet(sets.Default);
     end

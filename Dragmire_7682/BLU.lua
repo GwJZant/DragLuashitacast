@@ -75,19 +75,19 @@ local sets = {
     },
 
     MeleeEngagedAcc_Priority = {
-	    Ammo = {'Tiphia Sting'},
-	    Head = {'Nashira Turban', 'Optical Hat', 'Emperor Hairpin'},
-	    Neck = {'Peacock Amulet'},
-	    Ear1 = {'Brutal Earring', 'Merman\'s Earring'},
-	    Ear2 = {'Merman\'s Earring'},
-	    Body = {'Mirage Jubbah', 'Scp. Harness +1'},
-	    Hands = {'Homam Manopolas', 'Dusk Gloves'},
-	    Ring1 = {'Rajas Ring'},
-	    Ring2 = {'Toreador\'s Ring'},
-	    Back = {'Forager\'s Mantle'},
-	    Waist = {'Sonic Belt', 'Swift Belt'},
-	    Legs = {'Homam Cosciales'},
-	    Feet = {'Homam Gambieras', 'Dusk Ledelsens'},
+	    Ammo = {'Tiphia Sting'}, -- Acc +2
+	    Head = {'Nashira Turban', 'Optical Hat', 'Emperor Hairpin'}, -- 2% Haste
+	    Neck = {'Peacock Amulet'}, -- Acc +10
+	    Ear1 = {'Brutal Earring', 'Merman\'s Earring'}, -- DA +5% Store TP
+	    Ear2 = {'Merman\'s Earring'}, -- Att +6
+	    Body = {'Mirage Jubbah', 'Scp. Harness +1'}, -- Auto-Refresh
+	    Hands = {'Homam Manopolas', 'Dusk Gloves'}, -- Haste +3%
+	    Ring1 = {'Rajas Ring'}, -- STR +5, DEX +5, Store TP
+	    Ring2 = {'Toreador\'s Ring'}, -- Acc +7
+	    Back = {'Forager\'s Mantle'}, -- STR +3 Att +15
+	    Waist = {'Sonic Belt', 'Swift Belt'}, -- Haste +6%
+	    Legs = {'Homam Cosciales'}, -- Haste +3%
+	    Feet = {'Homam Gambieras', 'Dusk Ledelsens'}, -- Haste +3%
     },
 
     MeleeEngaged_Priority = {
@@ -136,11 +136,6 @@ local sets = {
         Waist = {'Hierarch Belt'}, -- MP +48
         Legs = {'Coral Cuisses +1'}, -- MDT -3%
         Feet = {'Coral Greaves +1'}, -- MDT -2%
-    },
-
-    Vermillion = {
-        Head = 'displaced',
-        Body = 'Vermillion Cloak',
     },
 
     -- 4 SIRD Merits = 8%
@@ -743,11 +738,11 @@ local sets = {
 
     StyleLock = {
         --Main = 'Auster\'s Staff',
-        Head = 'Darksteel Cap +1',
-        Body = 'Mirage Jubbah',
-        Hands = 'Mirage Bazubands',
-        Legs = 'Crimson Cuisses',
-        Feet = 'Coral Greaves +1',
+        Head = 'Mirage Keffiyeh',
+        Body = 'Elder Gilet +1',
+        --Hands = 'Alkyoneus\'s Brc.',
+        Legs = 'Nashira Seraweels',
+        Feet = 'Nashira Crackows',
     },
 
     StyleLockDT = {
@@ -854,7 +849,6 @@ profile.OnLoad = function()
     AshitaCore:GetChatManager():QueueCommand(-1,'/alias /learn /lac fwd Learn ');
     AshitaCore:GetChatManager():QueueCommand(-1,'/alias /eth /lac fwd LockEth');
     AshitaCore:GetChatManager():QueueCommand(-1,'/alias /hp /lac fwd BreathLock');
-    AshitaCore:GetChatManager():QueueCommand(-1,'/alias /blu /lac fwd BLU');
 end
 
 profile.OnUnload = function()
@@ -929,19 +923,85 @@ profile.HandleCommand = function(args)
         end
 
         gFunc.Message('BreathLock ' .. tostring(Settings.BreathLock));
+    elseif (args[1] == 'haste') then
+        AshitaCore:GetChatManager():QueueCommand(-1,'/ma "Haste" <stpc>');
+    elseif (args[1] == 'refresh') then
+        AshitaCore:GetChatManager():QueueCommand(-1,'/ma "Refresh" <stpc>');
+    elseif (args[1] == 'regen') then
+        AshitaCore:GetChatManager():QueueCommand(-1,'/ma "Regen" <stpc>');
+    elseif (args[1] == 'gravity') then
+        AshitaCore:GetChatManager():QueueCommand(-1,'/ma "Gravity" <stnpc>');
+    elseif (args[1] == 'stoneskin') then
+        AshitaCore:GetChatManager():QueueCommand(-1,'/ma "Stoneskin" <me>');
+    elseif (args[1] == 'silence') then
+        AshitaCore:GetChatManager():QueueCommand(-1,'/ma "Silence" <stnpc>');
+    elseif (args[1] == 'drain') then
+        AshitaCore:GetChatManager():QueueCommand(-1,'/ma "Drain" <stnpc>');
+    elseif (args[1] == 'aspir') then
+        AshitaCore:GetChatManager():QueueCommand(-1,'/ma "Aspir" <stnpc>');
+    elseif (args[1] == 'bind') then
+        AshitaCore:GetChatManager():QueueCommand(-1,'/ma "Bind" <stnpc>');
+    elseif (args[1] == 'sleepga') then
+        AshitaCore:GetChatManager():QueueCommand(-1,'/ma "Sleepga" <stnpc>');
+    elseif (args[1] == 'sleep') then
+        AshitaCore:GetChatManager():QueueCommand(-1,'/ma "Sleep" <stnpc>');
+    elseif (args[1] == 'icespikes') then
+        AshitaCore:GetChatManager():QueueCommand(-1,'/ma "Ice Spikes" <me>');
+    elseif (args[1] == 'blazespikes') then
+        AshitaCore:GetChatManager():QueueCommand(-1,'/ma "Blaze Spikes" <me>');
+    elseif (args[1] == 'shockspikes') then
+        AshitaCore:GetChatManager():QueueCommand(-1,'/ma "Shock Spikes" <me>');
+    elseif (args[1] == 'phalanx') then
+        AshitaCore:GetChatManager():QueueCommand(-1,'/ma "Phalanx" <me>');
+    elseif (args[1] == 'blink') then
+        AshitaCore:GetChatManager():QueueCommand(-1,'/ma "Blink" <me>');
+    elseif (args[1] == 'utsusemiichi') then
+        AshitaCore:GetChatManager():QueueCommand(-1,'/ma "Utsusemi: Ichi" <me>');
+    elseif (args[1] == 'utsusemini') then
+        AshitaCore:GetChatManager():QueueCommand(-1,'/ma "Utsusemi: Ni" <me>');
+    elseif (args[1] == 'enspell') then
+        local environment = gData.GetEnvironment();
+        local dayElement = environment.DayElement;
+        local weatherElement = environment.WeatherElement;
+        local isDoubleWeather = string.find(environment.Weather, "x2");
+        local spellName = 'Enblizzard';
+
+        if isDoubleWeather or dayElement == 'Light' or dayElement == 'Dark' then
+            if weatherElement == 'Wind' then
+                spellName = 'Enaero';
+            elseif weatherElement == 'Ice' then
+                spellName = 'Enblizzard';
+            elseif weatherElement == 'Fire' then
+                spellName = 'Enfire';
+            elseif weatherElement == 'Earth' then
+                spellName = 'Enstone';
+            elseif weatherElement == 'Thunder' then
+                spellName = 'Enthunder';
+            elseif weatherElement == 'Water' then
+                spellName = 'Enwater';
+            end
+        else
+            if dayElement == 'Wind' then
+                spellName = 'Enaero';
+            elseif dayElement == 'Ice' then
+                spellName = 'Enblizzard';
+            elseif dayElement == 'Fire' then
+                spellName = 'Enfire';
+            elseif dayElement == 'Earth' then
+                spellName = 'Enstone';
+            elseif dayElement == 'Thunder' then
+                spellName = 'Enthunder';
+            elseif dayElement == 'Water' then
+                spellName = 'Enwater';
+            end
+        end
         
         AshitaCore:GetChatManager():QueueCommand(-1,'/ma ' .. spellName .. ' <me>');
-	elseif args[1] == 'blu' then
-		local filename = args[2] or 'blu';
-		
-		LoadBluSetFromFile(filename .. '.txt');
-		AshitaCore:GetChatManager():QueueCommand(-1,'/blusets load ' .. filename);
     end
 
     draginclude.HandleCommand(args, sets);
     draginclude.HandleBstCoreCommands(args, nil);
     draginclude.HandleDrgCoreCommands(args);
-    draginclude.HandleBluCoreCommands(args);
 end
 
 profile.LateInitialize = function()
@@ -967,8 +1027,6 @@ profile.LateInitialize = function()
             AshitaCore:GetChatManager():QueueCommand(-1,'/bind 8 /lac fwd Stay ');
             AshitaCore:GetChatManager():QueueCommand(-1,'/bind 9 /lac fwd Heel ');
             AshitaCore:GetChatManager():QueueCommand(-1,'/bind 0 /lac fwd Reward ');
-		else
-			LoadBluSetFromFile('blu.txt');
         end
 
 
@@ -1027,6 +1085,7 @@ profile.HandleDefault = function()
     end
 
     draginclude.HandleDefault();
+
     
     if Settings.MDT then
         gFunc.EquipSet(sets.MDT);
@@ -1259,45 +1318,6 @@ profile.HandleWeaponskill = function()
     end
 
     draginclude.HandleWeaponSkill(action);
-end
-
-local function LoadBluSetFromFile(filePath)
-    -- Determine full path or relative path from Ashita root folder
-    local fullPath = AshitaCore:GetInstallPath() .. '\\config\\addons\\blusets\\' .. filePath;
-    local file, err = io.open(fullPath, "r");
-
-    if not file then
-        -- Fallback: try opening as a direct relative path
-        file, err = io.open(filePath, "r");
-    end
-
-    if not file then
-        gFunc.Message('[BLU] Could not open file: ' .. tostring(filePath));
-        return;
-    end
-
-    local spellIndex = 1;
-    for line in file:lines() do
-        -- Trim whitespace and carriage returns
-        local spellName = line:match("^%s*(.-)%s*$");
-
-        -- Ignore empty lines and comment lines starting with # or --
-        if #spellName > 0 and not spellName:match("^#") and not spellName:match("^%-%-") then
-            -- Maps keys 1-9 to index 1-9, and 0 to index 10
-            local key = tostring(spellIndex % 10);
-
-            -- Create the binding command
-            local command = string.format('/bind %s /ma "%s" <t>', key, spellName);
-            AshitaCore:GetChatManager():QueueCommand(-1, command);
-
-            gFunc.Message(string.format('[BLU Set] Bound [%s] -> %s', key, spellName));
-
-            spellIndex = spellIndex + 1;
-            if spellIndex > 10 then break end -- Stops after key '0' (10 spells)
-        end
-    end
-
-    file:close();
 end
 
 return profile;

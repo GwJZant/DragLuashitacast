@@ -940,7 +940,7 @@ profile.HandleMidcast = function()
     elseif player.SubJob == 'BLM' then
         greedyMpCap = 115;
     elseif player.SubJob == 'BLU' then
-        greedyMpCap = 57;
+        greedyMpCap = 62;
     end
 
     if food > 0 then -- assumes carb for now, make a toggle sometime for non-carb foods
@@ -955,7 +955,7 @@ profile.HandleMidcast = function()
 
     gFunc.Message(spell.Name .. ' Greedy: ' .. tostring(Settings.GreedyHeal) .. ' Time: ' .. time);
 
-    local partyPrioSpells = T{'Barstone', 'Barstonra', 'Protect', 'Protect II', 'Shell', 'Shell II', 'Teleport-Dem', 'Teleport-Mea', 'Teleport-Holla', 'Reraise', 'Raise'};
+    local partyPrioSpells = T{'Head Butt', 'Barstone', 'Barstonra', 'Protect', 'Protect II', 'Shell', 'Shell II', 'Teleport-Dem', 'Teleport-Mea', 'Teleport-Holla', 'Reraise', 'Raise'};
 
     gFunc.EquipSet(sets.MidcastJustHelm);
 

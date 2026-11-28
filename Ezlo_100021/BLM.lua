@@ -303,34 +303,42 @@ local sets = {
 
     Fire_Priority = {
         Main = {'Vulcan\'s Staff'},
+        Sub = {'Bugard Strap +1'},
     },
 
     Ice_Priority = {
         Main = {'Aquilo\'s Staff'},
+        Sub = {'Bugard Strap +1'},
     },
 
     Wind_Priority = {
         Main = {'Auster\'s Staff'},
+        Sub = {'Bugard Strap +1'},
     },
 
     Earth_Priority = {
         Main = {'Terra\'s Staff'},
+        Sub = {'Bugard Strap +1'},
     },
 
     Thunder_Priority = {
         Main = {'Jupiter\'s Staff'},
+        Sub = {'Bugard Strap +1'},
     },
 
     Water_Priority = {
         Main = {'Neptune\'s Staff'},
+        Sub = {'Bugard Strap +1'},
     },
 
     Light_Priority = {
         Main = {'Apollo\'s Staff'},
+        Sub = {'Bugard Strap +1'},
     },
 
     Dark_Priority = {
         Main = {'Pluto\'s Staff'},
+        Sub = {'Bugard Strap +1'},
     },
 
     StyleLock = {
